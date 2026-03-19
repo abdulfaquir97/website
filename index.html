@@ -1,23 +1,413 @@
 <!DOCTYPE html>
-<html lang="pt-pt">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu primeiro web site</title>
-
+    <title>Abdul faquir</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        h1{
-            background-color: blue;
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --bg-dark: #1e1e1e;
+            --bg-light: #2d2d2d;
+            --text-color: #f8f9fa;
+            --border-color: #444;
+            --input-bg: #333;
+            --output-bg: #282828;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        .sidebar {
+            width: 70px;
+            background-color: var(--bg-light);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .sidebar .logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+
+        .sidebar .nav-item {
+            display: block;
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            color: var(--text-color);
+            font-size: 22px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar .nav-item:hover,
+        .sidebar .nav-item.active {
+            background-color: var(--bg-dark);
+            color: var(--primary-color);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto; 
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap; 
+            gap: 10px; 
+        }
+
+        .input-group label {
+            min-width: 80px;
+            font-weight: 500;
+        }
+
+        .input-group input[type="text"],
+        .input-group select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .input-group select {
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .input-group input[type="text"] {
+            flex-grow: 1;
+            min-width: 150px; 
+        }
+
+        .input-group button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
             color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            flex-shrink: 0; 
+        }
+
+        .input-group button:hover {
+            background-color: #0056b3;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap; 
+        }
+
+        .json-editor, .headers-editor {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (max-width: 768px) {
+            .json-editor, .headers-editor {
+                min-width: unset;
+                width: 100%; 
+            }
+        }
+
+        .json-editor label, .headers-editor label {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .json-editor textarea, .headers-editor textarea {
+            flex-grow: 1;
+            height: 170px;
+            overflow-y: auto; 
+            font-family: 'Consolas', 'Monaco', monospace; 
+            font-size: 0.9rem;
+            resize: none; 
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            padding: 10px;
+        }
+        
+        .output-section {
+            margin-top: 20px;
+        }
+
+        .output-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .response-status {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .response-status.success { color: var(--success-color); }
+        .response-status.error { color: var(--error-color); }
+
+        pre {
+            background-color: var(--output-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 15px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 360px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+            .sidebar {
+                width: 100%; 
+                height: auto; 
+                flex-direction: row; 
+                padding: 10px;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                justify-content: center;
+            }
+            .sidebar .logo {
+                display: none;
+            }
+            .sidebar .nav-item {
+                width: auto; 
+                padding: 10px 15px;
+            }
+            .main-content {
+                padding: 15px;
+                flex-grow: 1;
+                overflow-y: auto;
+                height: auto;
+            }
+            h1 {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            .input-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .input-group label {
+                margin-bottom: 5px;
+            }
+            .input-group select,
+            .input-group input[type="text"],
+            .input-group button {
+                width: 100%;
+                margin: 0;
+                margin-top: 5px;
+            }
+            .input-group select {
+                margin-bottom: 10px;
+            }
+            .input-group button {
+                margin-top: 10px;
+            }
+            .json-editor textarea, .headers-editor textarea {
+                 height: 150px; 
+            }
+            pre {
+                max-height: 250px;
+            }
         }
     </style>
 </head>
 <body>
-    <h1>Abdul faquir</h1>
+    <div class="sidebar">
+        <div class="logo">API</div>
+        <a href="#" class="nav-item active" title="Requisição">
+            <i class="ri-send-plane-line"></i>
+        </a>
+    </div>
 
+    <div class="main-content">
+        <h1>Olá: abdul faquir</h1>
+
+        <div class="input-group">
+            <label for="method">Método:</label>
+            <select id="method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+                <option value="PATCH">PATCH</option>
+                <option value="HEAD">HEAD</option>
+                <option value="OPTIONS">OPTIONS</option>
+            </select>
+            <label for="endpoint">Endpoint URL:</label>
+            <input type="text" id="endpoint" placeholder="http://localhost:3000/api/data ou https://api.example.com/items">
+            <button id="sendRequest">Enviar</button>
+        </div>
+
+        <div class="flex-row">
+            <div class="json-editor">
+                <label for="requestBody">Corpo da Requisição (JSON):</label>
+                <textarea id="requestBody" placeholder='{ "chave": "valor" }'></textarea>
+            </div>
+
+            <div class="headers-editor">
+                <label for="requestHeaders">Cabeçalhos (JSON):</label>
+                <textarea id="requestHeaders" placeholder='{ "Content-Type": "application/json", "Authorization": "Bearer seu_token_aqui" }'></textarea>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <h2>Resposta:</h2>
+            <div id="responseStatus" class="response-status"></div>
+            <pre id="responseOutput"></pre>
+        </div>
+    </div>
 
     <script>
-        alert("Bem vindo ao meu primeiro web site");
+        const endpointInput = document.getElementById('endpoint');
+        const methodSelect = document.getElementById('method');
+        const requestBodyTextarea = document.getElementById('requestBody');
+        const requestHeadersTextarea = document.getElementById('requestHeaders');
+        const sendRequestButton = document.getElementById('sendRequest');
+        const responseStatusDiv = document.getElementById('responseStatus');
+        const responseOutputPre = document.getElementById('responseOutput');
+
+        requestBodyTextarea.value = JSON.stringify({
+            name: "Exemplo",
+            value: 123
+        }, null, 2);
+
+        requestHeadersTextarea.value = JSON.stringify({
+            "Content-Type": "application/json",
+            "Authorization": "Bearer seu_token_aqui"
+        }, null, 2);
+
+        sendRequestButton.addEventListener('click', async () => {
+            const url = endpointInput.value;
+            const method = methodSelect.value;
+            const body = requestBodyTextarea.value;
+            const headers = requestHeadersTextarea.value;
+
+            responseStatusDiv.textContent = 'Enviando requisição...';
+            responseStatusDiv.className = 'response-status';
+            responseOutputPre.textContent = ''; 
+
+            if (!url) {
+                responseStatusDiv.textContent = 'Erro: URL do Endpoint é obrigatória!';
+                responseStatusDiv.classList.add('error');
+                return;
+            }
+
+            let parsedBody = null;
+            if (method !== 'GET' && method !== 'HEAD') {
+                try {
+                    parsedBody = JSON.parse(body);
+                } catch (e) {
+                    responseStatusDiv.textContent = 'Erro de sintaxe no JSON do Corpo da Requisição!';
+                    responseStatusDiv.classList.add('error');
+                    responseOutputPre.textContent = e.message;
+                    return;
+                }
+            }
+
+            let parsedHeaders = {};
+            try {
+                parsedHeaders = JSON.parse(headers);
+            } catch (e) {
+                responseStatusDiv.textContent = 'Erro de sintaxe no JSON dos Cabeçalhos!';
+                responseStatusDiv.classList.add('error');
+                responseOutputPre.textContent = e.message;
+                return;
+            }
+
+            const requestOptions = {
+                method: method,
+                headers: parsedHeaders,
+            };
+
+            if (parsedBody && method !== 'GET' && method !== 'HEAD') {
+                requestOptions.body = JSON.stringify(parsedBody);
+            }
+            
+            try {
+                const response = await fetch(url, requestOptions);
+                
+                let responseData;
+                const contentType = response.headers.get('Content-Type');
+
+                if (contentType && contentType.includes('application/json')) {
+                    responseData = await response.json();
+                } else {
+                    responseData = await response.text();
+                }
+
+                responseStatusDiv.textContent = `Status: ${response.status} ${response.statusText}`;
+                if (response.ok) {
+                    responseStatusDiv.classList.add('success');
+                } else {
+                    responseStatusDiv.classList.add('error');
+                }
+                
+                if (typeof responseData === 'object' && responseData !== null) {
+                    responseOutputPre.textContent = JSON.stringify(responseData, null, 2);
+                } else {
+                    responseOutputPre.textContent = responseData;
+                }
+
+            } catch (error) {
+                responseStatusDiv.textContent = `Erro na requisição: ${error.message}`;
+                responseStatusDiv.classList.add('error');
+                responseOutputPre.textContent = 'Verifique a URL, a conexão ou se o servidor está ativo. ' + error;
+                console.error('Fetch error:', error);
+            }
+        });
     </script>
 </body>
 </html>
